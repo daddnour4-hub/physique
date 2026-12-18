@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المسابقة الخامسة: تحدي البروتوكولات التجريبية التفاعلي</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+      --teal: #0f766e;
+    }
+    * { box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: var(--card);
+      max-width: 900px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    h1 { color: var(--primary); font-size: 1.5rem; text-align: center; margin: 0 0 8px; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 18px; font-size: 0.95rem; }
+    .stepper {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-weight: bold;
+      color: var(--primary);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .instructions {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid var(--secondary);
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 20px;
+      line-height: 1.6;
+    }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+    @media (max-width: 740px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+    .image-box {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      background: #ffffff;
+      text-align: center;
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .image-box img {
+      max-width: 100%;
+      max-height: 380px;
+      height: auto;
+      border-radius: 6px;
+      object-fit: contain;
+    }
+    .img-error-note {
+      display: none;
+      margin-top: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fecaca;
+      font-size: 0.88rem;
+      font-weight: bold;
+      width: 100%;
+      text-align: center;
+    }
+    .slots {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .slot-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 12px;
+    }
+    .slot-num {
+      background: var(--primary);
+      color: #ffffff;
+      font-weight: bold;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 8px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 0.9rem;
+    }
+    .slot-target {
+      flex: 1;
+      min-height: 40px;
+      border: 2px dashed #94a3b8;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 10px;
+      font-weight: bold;
+      font-size: 0.9rem;
+      color: #64748b;
+      background: #ffffff;
+      cursor: pointer;
+      transition: all 0.2s;
+      text-align: center;
+    }
+    .slot-target.filled {
+      border-style: solid;
+      border-color: var(--secondary);
+      color: var(--primary);
+      background: #dbeafe;
+    }
+    .slot-target.correct {
+      border-color: var(--success);
+      background: #dcfce7;
+      color: #166534;
+    }
+    .slot-target.wrong {
+      border-color: var(--danger);
+      background: #fee2e2;
+      color: #991b1b;
+    }
+    .bank-title {
+      font-weight: bold;
+      color: var(--primary);
+      margin: 22px 0 10px;
+      font-size: 1rem;
+    }
+    .bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .chip {
+      background: #f8fafc;
+      border: 2px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--secondary); background: #eff6ff; }
+    .chip.selected {
+      background: var(--secondary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+    .chip.used {
+      opacity: 0.4;
+      pointer-events: none;
+    }
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+    }
+    @media (max-width: 640px) {
+      .actions { grid-template-columns: 1fr 1fr; }
+    }
+    button {
+      padding: 13px;
+      font-size: 0.98rem;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      color: #ffffff;
+      background: var(--teal);
+      transition: opacity 0.2s;
+    }
+    button:hover:not(:disabled) { opacity: 0.92; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-nav { background: var(--secondary); }
+    .btn-reset { background: #64748b; }
+    .btn-home {
+      grid-column: 1 / -1;
+      background: var(--primary);
+    }
+    .result-banner {
+      margin-top: 18px;
+      padding: 14px;
+      border-radius: 10px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.02rem;
+      display: none;
+      line-height: 1.6;
+    }
+    .result-banner.show { display: block; }
+    .result-banner.good { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .result-banner.warn { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1>تحدي البروتوكولات التجريبية التفاعلي</h1>
+  <p class="subtitle">الوحدة الأولى — ضع كل بيان في مكانه المناسب عبر 4 محطات تجريبية</p>
+
+  <div class="stepper">
+    <span id="stage-counter">المرحلة 1 من 4</span>
+    <span id="stage-title"></span>
+    <span id="total-score-badge">الرصيد: 0 / 0</span>
+  </div>
+
+  <div class="instructions">
+    <strong>طريقة الإجابة:</strong>
+    اضغط على بطاقة من <strong>بنك البيانات</strong> ثم اضغط على الخانة المرقّمة أو المرموزة الموافقة لها. لإزالة بيان من خانة، اضغط عليها مباشرة. يمكنك التنقل بين المحطات الأربع ثم الضغط على <strong>تحقق من الكل</strong>.
+  </div>
+
+  <div class="layout">
+    <div class="image-box">
+      <img id="stage-img" src="" alt="صورة البروتوكول التجريبي">
+      <div id="img-error-note" class="img-error-note"></div>
+    </div>
+    <div class="slots" id="slots-container"></div>
+  </div>
+
+  <div class="bank-title">بنك البيانات:</div>
+  <div class="bank" id="word-bank"></div>
+
+  <div class="result-banner" id="result-banner"></div>
+
+  <div class="actions">
+    <button type="button" id="prev-btn" class="btn-nav">السابق</button>
+    <button type="button" id="next-btn" class="btn-nav">التالي</button>
+    <button type="button" id="check-btn">تحقق من الكل</button>
+    <button type="button" id="reset-btn" class="btn-reset" style="grid-column: 1 / -1;">إعادة ضبط المرحلة الحالية</button>
+    <button type="button" onclick="window.location.href='index.html'" class="btn-home">العودة إلى بوابة المسابقات</button>
+  </div>
+</div>
+
+<script>
+  const stages = [
+    {
+      title: "1. المتابعة عن طريق قياس الناقلية",
+      baseName: "conductivimetre",
+      items: [
+        { num: "أ", label: "جهاز قياس الناقلية" },
+        { num: "ب", label: "خلية قياس الناقلية" },
+        { num: "ج", label: "البيشر" },
+        { num: "د", label: "المزيج التفاعلي" },
+        { num: "هـ", label: "مغناطيس" },
+        { num: "و", label: "خلاط مغناطيسي" }
+      ]
+    },
+    {
+      title: "2. المعايرة اللونية مع السقي",
+      baseName: "titrage",
+      items: [
+        { num: "1", label: "ميقاتية" },
+        { num: "2", label: "حامل" },
+        { num: "3", label: "سحاحة مدرجة (2Na⁺ + S₂O₃²⁻)" },
+        { num: "4", label: "كأس بيشر (I₂)" },
+        { num: "5", label: "مخلاط مغناطيسي" },
+        { num: "6", label: "ماء بارد + جليد (سقي)" }
+      ]
+    },
+    {
+      title: "3. جمع الغاز بإزاحة الماء",
+      baseName: "gaz",
+      items: [
+        { num: "1", label: "ميقاتية" },
+        { num: "2", label: "دورق (أرلين ماير)" },
+        { num: "3", label: "المزيج التفاعلي" },
+        { num: "4", label: "غاز منحل / متصاعد" },
+        { num: "5", label: "مخبار مدرج" },
+        { num: "6", label: "حوض مائي" }
+      ]
+    },
+    {
+      title: "4. تحضير محلول وتمديد محلول أم",
+      baseName: "protocole",
+      items: [
+        { num: "1", label: "وزن المادة بميزان إلكتروني" },
+        { num: "2", label: "نقل إلى حوجلة عيارية بقمع" },
+        { num: "3", label: "إضافة ماء مقطر حتى خط العيار" },
+        { num: "4", label: "الرج الجيد للتجانس" }
+      ]
+    }
+  ];
+
+  const folders = ["images", "image"];
+  const extensions = ["png", "jpg", "jpeg", "webp"];
+
+  function buildImageCandidates(baseName) {
+    const list = [];
+    folders.forEach(folder => {
+      extensions.forEach(ext => {
+        list.push(`${folder}/${baseName}.${ext}`);
+      });
+    });
+    return list;
+  }
+
+  function shuffle(arr) {
+    return arr
+      .map(v => ({ v, r: Math.random() }))
+      .sort((a, b) => a.r - b.r)
+      .map(({ v }) => v);
+  }
+
+  let currentStage = 0;
+  let selectedLabel = null;
+  let checkedAll = false;
+
+  const state = stages.map(st => ({
+    placements: {},
+    bankOrder: shuffle(st.items.map(i => i.label))
+  }));
+
+  function totalItemsCount() {
+    return stages.reduce((acc, st) => acc + st.items.length, 0);
+  }
+
+  function computeTotalScore() {
+    let score = 0;
+    stages.forEach((st, sIdx) => {
+      st.items.forEach(item => {
+        if (state[sIdx].placements[item.num] === item.label) score++;
+      });
+    });
+    return score;
+  }
+
+  function loadStageImage(imgEl, noteEl, st) {
+    const candidates = buildImageCandidates(st.baseName);
+    let idx = 0;
+    noteEl.style.display = "none";
+    imgEl.style.display = "block";
+
+    imgEl.onerror = () => {
+      idx++;
+      if (idx < candidates.length) {
+        imgEl.src = candidates[idx];
+      } else {
+        imgEl.style.display = "none";
+        noteEl.textContent =
+          `تعذّر تحميل صورة هذه المرحلة (${st.baseName}). تأكد من وجودها داخل مجلد images أو image بنفس الاسم.`;
+        noteEl.style.display = "block";
+      }
+    };
+
+    imgEl.src = candidates[0];
+  }
+
+  function render() {
+    const st = stages[currentStage];
+    const stState = state[currentStage];
+
+    document.getElementById("stage-counter").textContent = `المرحلة ${currentStage + 1} من ${stages.length}`;
+    document.getElementById("stage-title").textContent = st.title;
+    document.getElementById("total-score-badge").textContent =
+      `الرصيد: ${checkedAll ? computeTotalScore() : 0} / ${totalItemsCount()}`;
+
+    const imgEl = document.getElementById("stage-img");
+    const noteEl = document.getElementById("img-error-note");
+    imgEl.alt = st.title;
+    loadStageImage(imgEl, noteEl, st);
+
+    const slotsEl = document.getElementById("slots-container");
+    const bankEl = document.getElementById("word-bank");
+    slotsEl.innerHTML = "";
+    bankEl.innerHTML = "";
+
+    st.items.forEach(item => {
+      const row = document.createElement("div");
+      row.className = "slot-row";
+
+      const numEl = document.createElement("div");
+      numEl.className = "slot-num";
+      numEl.textContent = item.num;
+
+      const targetEl = document.createElement("div");
+      targetEl.className = "slot-target";
+      const val = stState.placements[item.num];
+
+      if (val) {
+        targetEl.textContent = val;
+        targetEl.classList.add("filled");
+        if (checkedAll) {
+          targetEl.classList.add(val === item.label ? "correct" : "wrong");
+        }
+      } else {
+        targetEl.textContent = "اضغط هنا لوضع البيان";
+      }
+
+      targetEl.addEventListener("click", () => {
+        if (checkedAll) return;
+        if (selectedLabel) {
+          stState.placements[item.num] = selectedLabel;
+          selectedLabel = null;
+        } else if (stState.placements[item.num]) {
+          delete stState.placements[item.num];
+        }
+        render();
+      });
+
+      row.appendChild(numEl);
+      row.appendChild(targetEl);
+      slotsEl.appendChild(row);
+    });
+
+    const usedLabels = Object.values(stState.placements);
+
+    stState.bankOrder.forEach(label => {
+      const chip = document.createElement("div");
+      chip.className = "chip";
+      chip.textContent = label;
+      if (usedLabels.includes(label)) chip.classList.add("used");
+      if (selectedLabel === label) chip.classList.add("selected");
+
+      chip.addEventListener("click", () => {
+        if (checkedAll || usedLabels.includes(label)) return;
+        selectedLabel = (selectedLabel === label) ? null : label;
+        render();
+      });
+
+      bankEl.appendChild(chip);
+    });
+
+    document.getElementById("prev-btn").disabled = currentStage === 0;
+    document.getElementById("next-btn").disabled = currentStage === stages.length - 1;
+  }
+
+  document.getElementById("prev-btn").addEventListener("click", () => {
+    if (currentStage > 0) {
+      currentStage--;
+      selectedLabel = null;
+      render();
+    }
+  });
+
+  document.getElementById("next-btn").addEventListener("click", () => {
+    if (currentStage < stages.length - 1) {
+      currentStage++;
+      selectedLabel = null;
+      render();
+    }
+  });
+
+  document.getElementById("check-btn").addEventListener("click", () => {
+    checkedAll = true;
+    selectedLabel = null;
+    render();
+
+    const score = computeTotalScore();
+    const total = totalItemsCount();
+    const banner = document.getElementById("result-banner");
+    banner.textContent =
+      `نتيجتك الإجمالية: ${score} من ${total} — ` +
+      (score === total
+        ? "ممتاز! جميع البيانات في مكانها الصحيح عبر المراحل الأربع."
+        : "راجع الخانات الحمراء في المراحل ثم اضغط إعادة ضبط المرحلة لتعديلها.");
+    banner.className = "result-banner show " + (score === total ? "good" : "warn");
+  });
+
+  document.getElementById("reset-btn").addEventListener("click", () => {
+    checkedAll = false;
+    selectedLabel = null;
+    state[currentStage].placements = {};
+    state[currentStage].bankOrder = shuffle(stages[currentStage].items.map(i => i.label));
+    document.getElementById("result-banner").className = "result-banner";
+    render();
+  });
+
+  render();
+</script>
+
+</body>
+</html>

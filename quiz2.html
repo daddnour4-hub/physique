@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المسابقة الثانية: التعاريف الأساسية للوحدة الأولى (20 سؤالاً)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --info-bg: #f0fdf4;
+      --info-border: #bbf7d0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: var(--card);
+      max-width: 720px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    h1 { color: var(--primary); font-size: 1.5rem; text-align: center; margin-bottom: 10px; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 25px; font-size: 0.95rem; }
+    .field-group { margin-bottom: 16px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+    }
+    input:focus { outline: none; border-color: var(--secondary); }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eff6ff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      border: 1px solid #bfdbfe;
+    }
+    .timer { color: var(--danger); font-size: 1.2rem; direction: ltr; }
+    button {
+      background-color: #0f766e;
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    button:hover { background-color: #115e59; }
+    .secondary-btn { background-color: #475569; }
+    .secondary-btn:hover { background-color: #334155; }
+    .option-btn {
+      background-color: #f8fafc;
+      color: var(--text);
+      border: 2px solid #e2e8f0;
+      text-align: right;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .option-btn:hover { background-color: #eff6ff; border-color: var(--secondary); }
+    .option-btn.selected {
+      background-color: #dbeafe;
+      border-color: var(--secondary);
+      color: var(--primary);
+      font-weight: bold;
+    }
+    .question-text { font-size: 1.15rem; font-weight: bold; margin-bottom: 18px; line-height: 1.6; }
+    .hidden { display: none; }
+    .result-box { text-align: center; padding: 10px 0 20px; }
+    .score-circle { font-size: 2.8rem; font-weight: bold; color: var(--success); margin: 12px 0; }
+    .correction-box { text-align: right; margin-top: 20px; border-top: 2px solid #e2e8f0; padding-top: 18px; }
+    .correction-title { color: var(--primary); font-size: 1.15rem; font-weight: bold; margin-bottom: 14px; text-align: center; }
+    .correction-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .correction-item.wrong { border-right-color: var(--danger); }
+    .correction-q { font-weight: bold; color: var(--text); margin-bottom: 6px; line-height: 1.5; }
+    .user-ans { font-size: 0.9rem; margin-bottom: 4px; color: #475569; }
+    .correction-ans {
+      color: var(--success);
+      font-weight: bold;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- شاشة الدخول -->
+  <div id="start-screen">
+    <h1>المسابقة الثانية - التعاريف الأساسية للوحدة الأولى</h1>
+    <p class="subtitle">المتابعة الزمنية لتحول كيميائي في وسط مائي (بكالوريا - 20 سؤالاً)</p>
+
+    <div class="field-group">
+      <label for="student-name">الاسم واللقب (اختياري):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك ليظهر في بطاقة النتيجة">
+    </div>
+
+    <p style="font-size: 0.92rem; color: #475569; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+      ⏱️ <strong>المدة المخصصة:</strong> 5 دقائق (20 سؤالاً).<br>
+      ✅ <strong>النتيجة الفورية:</strong> ستظهر علامتك والتصحيح النموذجي المفصل فور الانتهاء.
+    </p>
+
+    <button type="button" id="start-btn">ابدأ المسابقة الثانية الآن</button>
+    <button type="button" onclick="window.location.href='index.html'" class="secondary-btn">العودة إلى بوابة المسابقات</button>
+  </div>
+
+  <!-- شاشة الأسئلة -->
+  <div id="quiz-screen" class="hidden">
+    <div class="header-bar">
+      <span id="question-counter">السؤال 1 من 20</span>
+      <span class="timer" id="timer-display">05:00</span>
+    </div>
+
+    <div class="question-text" id="question-text"></div>
+    <div id="options-container"></div>
+
+    <button type="button" id="next-btn" style="margin-top: 20px;">السؤال التالي</button>
+  </div>
+
+  <!-- شاشة النتيجة -->
+  <div id="result-screen" class="hidden result-box">
+    <h2>انتهت المسابقة!</h2>
+    <p id="student-info-display" style="font-weight: bold; color: var(--primary); font-size: 1.1rem;"></p>
+    <div class="score-circle" id="final-score-display"></div>
+    <p id="encouragement-msg" style="color: #475569; font-weight: bold;"></p>
+
+    <button type="button" id="show-correction-btn">عرض التصحيح النموذجي ومقارنة إجاباتك</button>
+    <div id="post-quiz-correction" class="correction-box hidden"></div>
+
+    <button type="button" id="retry-btn" style="margin-top: 16px; background-color: var(--secondary);">إعادة المحاولة</button>
+    <button type="button" onclick="window.location.href='index.html'" class="secondary-btn">العودة إلى بوابة المسابقات</button>
+  </div>
+</div>
+
+<script>
+  let timeLeft = 300;
+  const questions = [
+    {
+      q: "1. يُعرَّف المؤكسد (Ox) بأنه كل فرد كيميائي قادر على:",
+      options: [
+        "اكتساب إلكترون أو أكثر خلال تحول كيميائي.",
+        "فقدان إلكترون أو أكثر خلال تحول كيميائي.",
+        "تسريع التفاعل دون أن يُستهلك."
+      ],
+      correct: 0
+    },
+    {
+      q: "2. يُعرَّف المرجع (Red) بأنه كل فرد كيميائي قادر على:",
+      options: [
+        "اكتساب إلكترون أو أكثر خلال تحول كيميائي.",
+        "فقدان إلكترون أو أكثر خلال تحول كيميائي.",
+        "تغيير حجم الوسط التفاعلي."
+      ],
+      correct: 1
+    },
+    {
+      q: "3. عملية الأكسدة هي عملية يحدث فيها:",
+      options: [
+        "اكتساب إلكترونات وفق المعادلة النصفية: Ox + ne⁻ ⇄ Red",
+        "فقدان إلكترونات وفق المعادلة النصفية: Red ⇄ Ox + ne⁻",
+        "اختفاء المتفاعلات دون تبادل إلكتروني."
+      ],
+      correct: 1
+    },
+    {
+      q: "4. عملية الإرجاع هي عملية يحدث فيها:",
+      options: [
+        "فقدان إلكترونات وفق المعادلة النصفية: Red ⇄ Ox + ne⁻",
+        "اكتساب إلكترونات وفق المعادلة النصفية: Ox + ne⁻ ⇄ Red",
+        "تساوي كميتي المادة الابتدائيتين للمتفاعلين."
+      ],
+      correct: 1
+    },
+    {
+      q: "5. يكون المزيج الابتدائي في الشروط الستوكيومترية لتفاعل معادلته aA + bB → نواتج إذا تحقق:",
+      options: [
+        "n₀(A) = n₀(B) دائماً مهما كانت المعاملات.",
+        "n₀(A) / a = n₀(B) / b",
+        "n₀(A) · a = n₀(B) · b"
+      ],
+      correct: 1
+    },
+    {
+      q: "6. عبارة «المزيج الابتدائي متكافئ في كمية المادة الابتدائية» تعني:",
+      options: [
+        "أنه ستوكيومتري (تناسب مع المعاملات الستوكيومترية) وليس التساوي بالضرورة.",
+        "أن كميتي المادة الابتدائيتين متساويتان دائماً فقط.",
+        "أن التفاعل غير تام حتماً."
+      ],
+      correct: 0
+    },
+    {
+      q: "7. يكون المزيج الابتدائي متساوي المولات إذا كانت:",
+      options: [
+        "n₀(A) = n₀(B)",
+        "a = b فقط.",
+        "n₀(A) / a = n₀(B) / b دائماً."
+      ],
+      correct: 0
+    },
+    {
+      q: "8. يُسمّى التفاعل الكيميائي الذي يلعب فيه المتفاعل نفسه دور المؤكسد والمرجع في آنٍ واحد بـ:",
+      options: [
+        "التفاعل غير التام.",
+        "السقي الكيميائي.",
+        "التفكك الذاتي (مثل التفكك الذاتي للماء الأكسجيني H₂O₂)."
+      ],
+      correct: 2
+    },
+    {
+      q: "9. تقدم التفاعل x هو:",
+      options: [
+        "الزمن اللازم لانتهاء التفاعل الكيميائي.",
+        "كمية المادة التي ننقصها من المتفاعلات ونضيفها إلى النواتج وفق معاملاتها الستوكيومترية.",
+        "نسبة حجم النواتج إلى حجم المتفاعلات."
+      ],
+      correct: 1
+    },
+    {
+      q: "10. يُعرَّف المتفاعل المحد بأنه:",
+      options: [
+        "المتفاعل الذي تنتهي كمية مادته الابتدائية قبل المتفاعل الآخر.",
+        "المتفاعل الذي يبقى بزيادة عند نهاية التفاعل.",
+        "النوع الكيميائي الذي يُسرّع التفاعل."
+      ],
+      correct: 0
+    },
+    {
+      q: "11. التقدم الأعظمي x_max هو:",
+      options: [
+        "قيمة تجريبية نستخرجها فقط بعد انتهاء التفاعل.",
+        "قيمة نظرية موافقة لانتهاء كمية مادة المتفاعل المحد ويمكن معرفتها قبل بداية التفاعل.",
+        "السرعة الحجمية الابتدائية للتفاعل."
+      ],
+      correct: 1
+    },
+    {
+      q: "12. التقدم النهائي x_f هو:",
+      options: [
+        "قيمة نظرية نحسبها من جدول التقدم فقط قبل التجربة.",
+        "قيمة تجريبية توافق انتهاء التفاعل وتُستخرج من نتائج التجربة (الجدول أو البيان عند ثباته).",
+        "كمية مادة المتفاعل المحد الابتدائية."
+      ],
+      correct: 1
+    },
+    {
+      q: "13. ما هي العلاقة الصحيحة بين التقدم النهائي x_f والتقدم الأعظمي x_max؟",
+      options: [
+        "x_f ≤ x_max دائماً (تساويه في التام وأصغر منه في غير التام).",
+        "x_f > x_max دائماً.",
+        "x_f = 2 · x_max في جميع التفاعلات."
+      ],
+      correct: 0
+    },
+    {
+      q: "14. يُصنَّف التفاعل الكيميائي على أنه بطيء إذا استغرق بلوغ حالته النهائية:",
+      options: [
+        "أقل من ثانية واحدة (آنياً).",
+        "عدة ثوانٍ أو عدة دقائق أو عدة ساعات.",
+        "عدة قرون فقط."
+      ],
+      correct: 1
+    },
+    {
+      q: "15. يُعرَّف التفاعل التام بأنه التفاعل الذي:",
+      options: [
+        "يبلغ نهايته دون أن تنفد كمية مادة أي من المتفاعلين.",
+        "تنتهي فيه كمية مادة أحد المتفاعلين أو كليهما عند نهاية التفاعل.",
+        "لا تتغير فيه كمية مادة النواتج."
+      ],
+      correct: 1
+    },
+    {
+      q: "16. لإثبات أن تفاعلاً كيميائياً تام، يكفي أن نُبيِّن:",
+      options: [
+        "أن x_f = x_max أو أن أحد المتفاعلات على الأقل قد نفد في الحالة النهائية.",
+        "أن التفاعل يستغرق عدة دقائق.",
+        "أن المزيج الابتدائي متساوي المولات."
+      ],
+      correct: 0
+    },
+    {
+      q: "17. التفاعل غير التام هو التفاعل الذي:",
+      options: [
+        "يبلغ نهايته دون أن تنتهي كمية مادة أي من المتفاعلين (x_f < x_max).",
+        "تنتهي فيه جميع المتفاعلات معاً.",
+        "تتوقف فيه النواتج عند x_max."
+      ],
+      correct: 0
+    },
+    {
+      q: "18. يُعرَّف زمن نصف التفاعل t½ بأنه:",
+      options: [
+        "نصف المدة الزمنية الكلية للتفاعل.",
+        "الزمن اللازم لبلوغ تقدم التفاعل نصف قيمته النهائية (أو الأعظمية في التفاعل التام).",
+        "الزمن اللازم لاختفاء كل المتفاعلات."
+      ],
+      correct: 1
+    },
+    {
+      q: "19. سرعة التفاعل اللحظية v(t) هي:",
+      options: [
+        "مقدار تغير تقدم التفاعل بالنسبة للزمن: v(t) = dx / dt",
+        "مقدار تغير التقدم بالنسبة للزمن في وحدة الحجم.",
+        "حاصل ضرب التقدم في الحجم."
+      ],
+      correct: 0
+    },
+    {
+      q: "20. السرعة الحجمية للتفاعل v_vol(t) عند ثبات حجم الوسط التفاعلي V هي:",
+      options: [
+        "v_vol(t) = V · (dx / dt)",
+        "مقدار تغير تقدم التفاعل بالنسبة للزمن في وحدة الحجم: v_vol(t) = (1 / V) · (dx / dt)",
+        "v_vol(t) = x / V"
+      ],
+      correct: 1
+    }
+  ];
+
+  let currentQuestion = 0;
+  let userAnswers = new Array(questions.length).fill(null);
+  let studentName = "";
+  let timerInterval;
+  let isSubmitted = false;
+
+  function startQuiz() {
+    const inputName = document.getElementById("student-name").value.trim();
+    studentName = inputName || "تلميذ بكالوريا";
+    timeLeft = 300;
+    currentQuestion = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    isSubmitted = false;
+
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+
+    startTimer();
+    renderQuestion();
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    document.getElementById("timer-display").textContent =
+      `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+
+  function renderQuestion() {
+    const qData = questions[currentQuestion];
+    document.getElementById("question-counter").textContent =
+      `السؤال ${currentQuestion + 1} من ${questions.length}`;
+    document.getElementById("question-text").textContent = qData.q;
+
+    const optionsDiv = document.getElementById("options-container");
+    optionsDiv.innerHTML = "";
+
+    qData.options.forEach((opt, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      if (userAnswers[currentQuestion] === index) btn.classList.add("selected");
+      btn.textContent = opt;
+      btn.addEventListener("click", () => {
+        userAnswers[currentQuestion] = index;
+        renderQuestion();
+      });
+      optionsDiv.appendChild(btn);
+    });
+
+    document.getElementById("next-btn").textContent =
+      (currentQuestion === questions.length - 1) ? "إنهاء وعرض النتيجة" : "السؤال التالي";
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      renderQuestion();
+    } else {
+      submitQuiz();
+    }
+  }
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    let score = 0;
+    questions.forEach((q, idx) => {
+      if (userAnswers[idx] === q.correct) score++;
+    });
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    document.getElementById("post-quiz-correction").classList.add("hidden");
+    document.getElementById("student-info-display").textContent = `المترشح: ${studentName}`;
+    document.getElementById("final-score-display").textContent = `${score} / ${questions.length}`;
+
+    const msgEl = document.getElementById("encouragement-msg");
+    if (score >= 16) msgEl.textContent = "ممتاز جداً! تحكم رائع في التعاريف الأساسية للوحدة الأولى.";
+    else if (score >= 10) msgEl.textContent = "عمل جيد، راجع التصحيح النموذجي لتثبيت المفاهيم.";
+    else msgEl.textContent = "تحتاج إلى مراجعة ملخص الوحدة الأولى، اطلع على التصحيح أدناه.";
+  }
+
+  function buildCorrectionHtml() {
+    let html = '<div class="correction-title">التصحيح النموذجي ومقارنة إجاباتك</div>';
+    questions.forEach((item, idx) => {
+      const userChoice = userAnswers[idx];
+      const isCorrect = userChoice === item.correct;
+      const userText = userChoice !== null ? item.options[userChoice] : "لم يتم اختيار إجابة";
+      const rightOption = item.options[item.correct];
+
+      html += `
+        <div class="correction-item ${isCorrect ? '' : 'wrong'}">
+          <div class="correction-q">${item.q}</div>
+          <div class="user-ans">${isCorrect ? '🟢' : '🔴'} إجابتك: ${userText}</div>
+          <div class="correction-ans">✓ الإجابة الصحيحة: ${rightOption}</div>
+        </div>
+      `;
+    });
+    return html;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("next-btn").addEventListener("click", nextQuestion);
+    document.getElementById("retry-btn").addEventListener("click", startQuiz);
+    document.getElementById("show-correction-btn").addEventListener("click", () => {
+      const box = document.getElementById("post-quiz-correction");
+      box.innerHTML = buildCorrectionHtml();
+      box.classList.remove("hidden");
+    });
+  });
+</script>
+
+</body>
+</html>

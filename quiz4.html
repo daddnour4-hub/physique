@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>المسابقة الرابعة: تعاريف وقوانين وحدة الميكانيك (20 سؤالاً)</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --danger: #dc2626;
+      --success: #16a34a;
+      --info-bg: #f0fdf4;
+      --info-border: #bbf7d0;
+      --amber: #b45309;
+      --amber-hover: #92400e;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: var(--card);
+      max-width: 720px;
+      width: 100%;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+    }
+    h1 { color: var(--primary); font-size: 1.5rem; text-align: center; margin-bottom: 10px; }
+    .subtitle { text-align: center; color: #64748b; margin-bottom: 25px; font-size: 0.95rem; }
+    .field-group { margin-bottom: 16px; }
+    label { display: block; font-weight: bold; margin-bottom: 6px; }
+    input, button {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 13px;
+      font-size: 1rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+    }
+    input:focus { outline: none; border-color: var(--secondary); }
+    .header-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #eff6ff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      border: 1px solid #bfdbfe;
+    }
+    .timer { color: var(--danger); font-size: 1.2rem; direction: ltr; }
+    button {
+      background-color: var(--amber);
+      color: white;
+      border: none;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+    button:hover { background-color: var(--amber-hover); }
+    .secondary-btn { background-color: #475569; }
+    .secondary-btn:hover { background-color: #334155; }
+    .option-btn {
+      background-color: #f8fafc;
+      color: var(--text);
+      border: 2px solid #e2e8f0;
+      text-align: right;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+    .option-btn:hover { background-color: #eff6ff; border-color: var(--secondary); }
+    .option-btn.selected {
+      background-color: #dbeafe;
+      border-color: var(--secondary);
+      color: var(--primary);
+      font-weight: bold;
+    }
+    .question-text { font-size: 1.15rem; font-weight: bold; margin-bottom: 18px; line-height: 1.7; }
+    .hidden { display: none; }
+    .result-box { text-align: center; padding: 10px 0 20px; }
+    .score-circle { font-size: 2.8rem; font-weight: bold; color: var(--success); margin: 12px 0; }
+    .correction-box { text-align: right; margin-top: 20px; border-top: 2px solid #e2e8f0; padding-top: 18px; }
+    .correction-title { color: var(--primary); font-size: 1.15rem; font-weight: bold; margin-bottom: 14px; text-align: center; }
+    .correction-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-right: 4px solid var(--success);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .correction-item.wrong { border-right-color: var(--danger); }
+    .correction-q { font-weight: bold; color: var(--text); margin-bottom: 6px; line-height: 1.6; }
+    .user-ans { font-size: 0.92rem; margin-bottom: 4px; color: #475569; }
+    .correction-ans {
+      color: var(--success);
+      font-weight: bold;
+      background: var(--info-bg);
+      border: 1px solid var(--info-border);
+      padding: 8px 10px;
+      border-radius: 6px;
+      line-height: 1.6;
+    }
+    .vec {
+      display: inline-block;
+      border-top: 1.8px solid currentColor;
+      padding-top: 1px;
+      line-height: 1;
+    }
+    .math-inline {
+      direction: ltr;
+      unicode-bidi: isolate;
+      font-family: 'Cambria Math', 'Times New Roman', serif;
+    }
+    sub { font-size: 0.72em; line-height: 0; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <!-- شاشة الدخول -->
+  <div id="start-screen">
+    <h1>المسابقة الرابعة - تعاريف وقوانين وحدة الميكانيك</h1>
+    <p class="subtitle">تطور جملة ميكانيكية (بكالوريا - 20 سؤالاً)</p>
+
+    <div class="field-group">
+      <label for="student-name">الاسم واللقب (اختياري):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك ليظهر في بطاقة النتيجة">
+    </div>
+
+    <p style="font-size: 0.92rem; color: #475569; background: #f8fafc; padding: 12px; border-radius: 8px; border: 1px solid #e2e8f0;">
+      ⏱️ <strong>المدة المخصصة:</strong> 5 دقائق (20 سؤالاً).<br>
+      ✅ <strong>النتيجة الفورية:</strong> ستظهر علامتك والتصحيح النموذجي المفصل فور الانتهاء.
+    </p>
+
+    <button type="button" id="start-btn">ابدأ المسابقة الرابعة الآن</button>
+    <button type="button" onclick="window.location.href='index.html'" class="secondary-btn">العودة إلى بوابة المسابقات</button>
+  </div>
+
+  <!-- شاشة الأسئلة -->
+  <div id="quiz-screen" class="hidden">
+    <div class="header-bar">
+      <span id="question-counter">السؤال 1 من 20</span>
+      <span class="timer" id="timer-display">05:00</span>
+    </div>
+
+    <div class="question-text" id="question-text"></div>
+    <div id="options-container"></div>
+
+    <button type="button" id="next-btn" style="margin-top: 20px;">السؤال التالي</button>
+  </div>
+
+  <!-- شاشة النتيجة -->
+  <div id="result-screen" class="hidden result-box">
+    <h2>انتهت المسابقة!</h2>
+    <p id="student-info-display" style="font-weight: bold; color: var(--primary); font-size: 1.1rem;"></p>
+    <div class="score-circle" id="final-score-display"></div>
+    <p id="encouragement-msg" style="color: #475569; font-weight: bold;"></p>
+
+    <button type="button" id="show-correction-btn">عرض التصحيح النموذجي ومقارنة إجاباتك</button>
+    <div id="post-quiz-correction" class="correction-box hidden"></div>
+
+    <button type="button" id="retry-btn" style="margin-top: 16px; background-color: var(--secondary);">إعادة المحاولة</button>
+    <button type="button" onclick="window.location.href='index.html'" class="secondary-btn">العودة إلى بوابة المسابقات</button>
+  </div>
+</div>
+
+<script>
+  let timeLeft = 300;
+  const questions = [
+    {
+      q: "1. يُعرّف المرجع الغاليلي (العطالي) بأنه كل مرجع:",
+      options: [
+        "يتحقق فيه مبدأ العطالة (القانون الأول لنيوتن).",
+        "يدور حول نفسه بسرعة متغيرة.",
+        "يكون فيه تسارع كل الأجسام معدوماً دائماً."
+      ],
+      correct: 0
+    },
+    {
+      q: "2. أي مرجع من المراجع التالية يُستعمل لدراسة حركة الأقمار الاصطناعية حول الأرض؟",
+      options: [
+        "المرجع الجيومركزي (الأرضي المركزي).",
+        "المرجع الهيليومركزي (الشمسي المركزي).",
+        "المرجع السطحي الأرضي."
+      ],
+      correct: 0
+    },
+    {
+      q: "3. ينص القانون الثاني لنيوتن (العلاقة الأساسية للتحريك) في مرجع غاليلي على أن:",
+      options: [
+        '<span class="math-inline">&Sigma;<span class="vec">F</span><sub>ext</sub> = m &middot; <span class="vec">a</span></span>',
+        '<span class="math-inline">&Sigma;<span class="vec">F</span><sub>ext</sub> = m &middot; <span class="vec">v</span></span>',
+        '<span class="math-inline">&Sigma;<span class="vec">F</span><sub>ext</sub> = <span class="vec">0</span></span> دائماً.'
+      ],
+      correct: 0
+    },
+    {
+      q: "4. ينص القانون الثالث لنيوتن (الفعلان المتبادلان) على أنه إذا أثرت جملة A على جملة B بقوة <span class=\"math-inline\"><span class=\"vec\">F</span><sub>A/B</sub></span>، فإن B تؤثر على A بقوة <span class=\"math-inline\"><span class=\"vec\">F</span><sub>B/A</sub></span> بحيث:",
+      options: [
+        '<span class="math-inline"><span class="vec">F</span><sub>A/B</sub> = &minus;<span class="vec">F</span><sub>B/A</sub></span> (نفس الحامل، نفس الشدة، جهتان متعاكستان).',
+        '<span class="math-inline"><span class="vec">F</span><sub>A/B</sub> = +<span class="vec">F</span><sub>B/A</sub></span> (نفس الجهة).',
+        '<span class="math-inline"><span class="vec">F</span><sub>A/B</sub> = <span class="vec">0</span></span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "5. يُعبَّر عن شعاع التسارع <span class=\"math-inline\"><span class=\"vec\">a</span></span> انطلاقاً من شعاع السرعة <span class=\"math-inline\"><span class=\"vec\">v</span></span> وشعاع الموضع <span class=\"math-inline\"><span class=\"vec\">r</span></span> بالعلاقة:",
+      options: [
+        '<span class="math-inline"><span class="vec">a</span> = d<span class="vec">v</span>/dt = d&sup2;<span class="vec">r</span>/dt&sup2;</span>',
+        '<span class="math-inline"><span class="vec">a</span> = d<span class="vec">r</span>/dt</span>',
+        '<span class="math-inline"><span class="vec">a</span> = <span class="vec">v</span> &middot; t</span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "6. في معلم فريني (<span class=\"math-inline\"><span class=\"vec\">T</span>, <span class=\"vec\">N</span></span>)، يُعطى شعاع التسارع لحركة منحنية بالعبارة:",
+      options: [
+        '<span class="math-inline"><span class="vec">a</span> = (dv/dt)<span class="vec">T</span> + (v&sup2;/R)<span class="vec">N</span></span>',
+        '<span class="math-inline"><span class="vec">a</span> = (v/R)<span class="vec">T</span> + (dv/dt)<span class="vec">N</span></span>',
+        '<span class="math-inline"><span class="vec">a</span> = (v&sup2;/R)<span class="vec">T</span></span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "7. في الحركة الدائرية المنتظمة (v = ثابت)، يكون شعاع التسارع:",
+      options: [
+        'ناظمياً ومتجهاً نحو مركز المسار (<span class="math-inline">a<sub>t</sub> = 0</span> و <span class="math-inline">a<sub>n</sub> = v&sup2;/R</span>).',
+        'مماسياً للمسار (<span class="math-inline">a<sub>n</sub> = 0</span>).',
+        'معدوماً تماماً (<span class="math-inline"><span class="vec">a</span> = <span class="vec">0</span></span>).'
+      ],
+      correct: 0
+    },
+    {
+      q: "8. ينص القانون الأول لكيبلر (قانون المدارات) على أن مسارات الكواكب حول الشمس:",
+      options: [
+        "إهليلجية تمثل الشمس أحد محرقيها.",
+        "دائرية تماماً وتقع الشمس خارجها.",
+        "مستقيمة ومنتظمة."
+      ],
+      correct: 0
+    },
+    {
+      q: "9. ينص القانون الثاني لكيبلر (قانون المساحات) على أن المستقيم الواصل بين الشمس والكوكب:",
+      options: [
+        "يمسح مساحات متساوية خلال أزمنة متساوية.",
+        "يبقى ثابت الطول دائماً.",
+        "يدور بتسارع متغير خطياً مع الزمن."
+      ],
+      correct: 0
+    },
+    {
+      q: "10. الصيغة الرياضية للقانون الثالث لكيبلر لحركة كواكب حول الشمس (باعتبار a نصف المحور الكبير) هي:",
+      options: [
+        '<span class="math-inline">T&sup2;/a&sup3; = ثابت (K)</span>',
+        '<span class="math-inline">T&sup3;/a&sup2; = ثابت (K)</span>',
+        '<span class="math-inline">T/a = ثابت (K)</span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "11. تُعطى شدة قوة التجاذب الكوني بين جسمين كتلتهما <span class=\"math-inline\">m<sub>1</sub></span> و <span class=\"math-inline\">m<sub>2</sub></span> تفصلهما مسافة r بالعبارة:",
+      options: [
+        '<span class="math-inline">F = G &middot; (m<sub>1</sub> &middot; m<sub>2</sub>) / r&sup2;</span>',
+        '<span class="math-inline">F = G &middot; (m<sub>1</sub> &middot; m<sub>2</sub>) / r</span>',
+        '<span class="math-inline">F = (m<sub>1</sub> &middot; m<sub>2</sub>) / (G &middot; r&sup2;)</span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "12. عبارة الدور T لحركة دائرية منتظمة لنقطة مادية نصف قطرها r وسرعتها المدارية v هي:",
+      options: [
+        '<span class="math-inline">T = (2&pi; &middot; r) / v</span>',
+        '<span class="math-inline">T = (2&pi; &middot; v) / r</span>',
+        '<span class="math-inline">T = r / (2&pi; &middot; v)</span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "13. يُعرَّف السقوط الحر بأنه سقوط جسم تحت تأثير:",
+      options: [
+        'ثقله فقط (<span class="math-inline"><span class="vec">P</span> = m &middot; <span class="vec">g</span></span>) مع إهمال دافعة أرخميدس وقوى الاحتكاك.',
+        "ثقله ودافعة أرخميدس فقط.",
+        "قوة الاحتكاك مع الهواء فقط."
+      ],
+      correct: 0
+    },
+    {
+      q: "14. في حركة السقوط الحر الشاقولي، يكون تسارع مركز عطالة الجسم مساوياً لـ:",
+      options: [
+        '<span class="math-inline"><span class="vec">a</span> = <span class="vec">g</span></span> (مستقل عن كتلة الجسم).',
+        '<span class="math-inline"><span class="vec">a</span> = m &middot; <span class="vec">g</span></span>',
+        '<span class="math-inline"><span class="vec">a</span> = <span class="vec">0</span></span>'
+      ],
+      correct: 0
+    },
+    {
+      q: "15. تُعطى عبارة شدة دافعة أرخميدس &Pi; المؤثرة على جسم حجمه V داخل مائع كتلته الحجمية &rho; بالعلاقة:",
+      options: [
+        '<span class="math-inline">&Pi; = &rho; &middot; V &middot; g</span>',
+        '<span class="math-inline">&Pi; = (&rho; &middot; g) / V</span>',
+        '<span class="math-inline">&Pi; = m &middot; g</span> دائماً.'
+      ],
+      correct: 0
+    },
+    {
+      q: "16. في السقوط الشاقولي الحقيقي في مائع، عندما يبلغ الجسم سرعته الحدية <span class=\"math-inline\">v<sub>lim</sub></span> فإن:",
+      options: [
+        'تسارعه ينعدم (<span class="math-inline">a = 0</span>) وتصبح مجموع القوى الخارجية معدوماً.',
+        "تسارعه يصبح أعظمياً.",
+        "تنعدم قوة الاحتكاك."
+      ],
+      correct: 0
+    },
+    {
+      q: "17. في حركة قذيفة في حقل جاذبية منتظم بإهمال مقاومة الهواء، تكون حركة المسقط الأفقي (Ox):",
+      options: [
+        'مستقيمة منتظمة (<span class="math-inline">a<sub>x</sub> = 0</span> و <span class="math-inline">v<sub>x</sub> = v<sub>0</sub> cos &alpha; = ثابت</span>).',
+        'مستقيمة متغيرة بانتظام (<span class="math-inline">a<sub>x</sub> = &minus;g</span>).',
+        "دائرية منتظمة."
+      ],
+      correct: 0
+    },
+    {
+      q: "18. في حركة قذيفة بإهمال مقاومة الهواء، عند بلوغ أقصى ارتفاع (الذروة S) فإن:",
+      options: [
+        'المركبة الشاقولية للسرعة تنعدم (<span class="math-inline">v<sub>y</sub> = 0</span>).',
+        'المركبة الأفقية للسرعة تنعدم (<span class="math-inline">v<sub>x</sub> = 0</span>).',
+        'التسارع ينعدم (<span class="math-inline">a = 0</span>).'
+      ],
+      correct: 0
+    },
+    {
+      q: "19. تُعرّف المسافة الأفقية التي يقطعها الجسم المقذوف حتى عودته لنفس المستوى الأفقي الابتدائي (y = 0) بـ:",
+      options: [
+        "المدى (Portée).",
+        "الذروة (Flèche).",
+        "الدور المداري."
+      ],
+      correct: 0
+    },
+    {
+      q: "20. إذا كان تسارع حركة مستقيمة ثابتاً (a = ثابت &ne; 0)، فإن المعادلة الزمنية للموضع هي:",
+      options: [
+        '<span class="math-inline">x(t) = &frac12; &middot; a &middot; t&sup2; + v<sub>0</sub> &middot; t + x<sub>0</sub></span>',
+        '<span class="math-inline">x(t) = v<sub>0</sub> &middot; t + x<sub>0</sub></span>',
+        '<span class="math-inline">x(t) = a &middot; t + v<sub>0</sub></span>'
+      ],
+      correct: 0
+    }
+  ];
+
+  let currentQuestion = 0;
+  let userAnswers = new Array(questions.length).fill(null);
+  let studentName = "";
+  let timerInterval;
+  let isSubmitted = false;
+
+  function startQuiz() {
+    const inputName = document.getElementById("student-name").value.trim();
+    studentName = inputName || "تلميذ بكالوريا";
+    timeLeft = 300;
+    currentQuestion = 0;
+    userAnswers = new Array(questions.length).fill(null);
+    isSubmitted = false;
+
+    document.getElementById("start-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.add("hidden");
+    document.getElementById("quiz-screen").classList.remove("hidden");
+
+    startTimer();
+    renderQuestion();
+  }
+
+  function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = timeLeft % 60;
+    document.getElementById("timer-display").textContent =
+      `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+  }
+
+  function startTimer() {
+    clearInterval(timerInterval);
+    updateTimerDisplay();
+    timerInterval = setInterval(() => {
+      timeLeft--;
+      updateTimerDisplay();
+      if (timeLeft <= 0) {
+        clearInterval(timerInterval);
+        submitQuiz();
+      }
+    }, 1000);
+  }
+
+  function renderQuestion() {
+    const qData = questions[currentQuestion];
+    document.getElementById("question-counter").textContent =
+      `السؤال ${currentQuestion + 1} من ${questions.length}`;
+    document.getElementById("question-text").innerHTML = qData.q;
+
+    const optionsDiv = document.getElementById("options-container");
+    optionsDiv.innerHTML = "";
+
+    qData.options.forEach((opt, index) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "option-btn";
+      if (userAnswers[currentQuestion] === index) btn.classList.add("selected");
+      btn.innerHTML = opt;
+      btn.addEventListener("click", () => {
+        userAnswers[currentQuestion] = index;
+        renderQuestion();
+      });
+      optionsDiv.appendChild(btn);
+    });
+
+    document.getElementById("next-btn").textContent =
+      (currentQuestion === questions.length - 1) ? "إنهاء وعرض النتيجة" : "السؤال التالي";
+  }
+
+  function nextQuestion() {
+    if (currentQuestion < questions.length - 1) {
+      currentQuestion++;
+      renderQuestion();
+    } else {
+      submitQuiz();
+    }
+  }
+
+  function submitQuiz() {
+    if (isSubmitted) return;
+    isSubmitted = true;
+    clearInterval(timerInterval);
+
+    let score = 0;
+    questions.forEach((q, idx) => {
+      if (userAnswers[idx] === q.correct) score++;
+    });
+
+    document.getElementById("quiz-screen").classList.add("hidden");
+    document.getElementById("result-screen").classList.remove("hidden");
+    document.getElementById("post-quiz-correction").classList.add("hidden");
+    document.getElementById("student-info-display").textContent = `المترشح: ${studentName}`;
+    document.getElementById("final-score-display").textContent = `${score} / ${questions.length}`;
+
+    const msgEl = document.getElementById("encouragement-msg");
+    if (score >= 16) msgEl.textContent = "ممتاز جداً! تحكم رائع في تعاريف وقوانين وحدة الميكانيك.";
+    else if (score >= 10) msgEl.textContent = "عمل جيد، راجع التصحيح النموذجي لتثبيت القوانين.";
+    else msgEl.textContent = "تحتاج إلى مراجعة قوانين نيوتن وكيبلر وحركة السقوط والقذيفة، اطلع على التصحيح أدناه.";
+  }
+
+  function buildCorrectionHtml() {
+    let html = '<div class="correction-title">التصحيح النموذجي ومقارنة إجاباتك</div>';
+    questions.forEach((item, idx) => {
+      const userChoice = userAnswers[idx];
+      const isCorrect = userChoice === item.correct;
+      const userText = userChoice !== null ? item.options[userChoice] : "لم يتم اختيار إجابة";
+      const rightOption = item.options[item.correct];
+
+      html += `
+        <div class="correction-item ${isCorrect ? '' : 'wrong'}">
+          <div class="correction-q">${item.q}</div>
+          <div class="user-ans">${isCorrect ? '🟢' : '🔴'} إجابتك: ${userText}</div>
+          <div class="correction-ans">✓ الإجابة الصحيحة: ${rightOption}</div>
+        </div>
+      `;
+    });
+    return html;
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    document.getElementById("start-btn").addEventListener("click", startQuiz);
+    document.getElementById("next-btn").addEventListener("click", nextQuestion);
+    document.getElementById("retry-btn").addEventListener("click", startQuiz);
+    document.getElementById("show-correction-btn").addEventListener("click", () => {
+      const box = document.getElementById("post-quiz-correction");
+      box.innerHTML = buildCorrectionHtml();
+      box.classList.remove("hidden");
+    });
+  });
+</script>
+
+</body>
+</html>
